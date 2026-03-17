@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Strength Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+
+    <div class="header">
+      <div class="lock-icon">🔐</div>
+      <h1>Password Strength</h1>
+      <p class="subtitle">Real-time entropy analysis</p>
+    </div>
+
+    <div class="input-wrapper">
+      <input
+        type="password"
+        id="passwordInput"
+        placeholder="Enter your password…"
+        autocomplete="off"
+        aria-label="Password input"
+      />
+      <button id="toggleVisibility" aria-label="Toggle password visibility" title="Show/hide">
+        <span id="eyeIcon">👁</span>
+      </button>
+    </div>
+
+    <div class="strength-row">
+      <span class="strength-label" id="strengthLabel">Waiting for input</span>
+      <span class="entropy-badge" id="entropyBadge">— bits</span>
+    </div>
+
+    <div class="meter-wrap" aria-label="Password strength meter" role="meter">
+      <div class="meter-segments" id="meterSegments">
+        <div class="seg" data-index="0"></div>
+        <div class="seg" data-index="1"></div>
+        <div class="seg" data-index="2"></div>
+        <div class="seg" data-index="3"></div>
+        <div class="seg" data-index="4"></div>
+      </div>
+    </div>
+
+    <div class="crack-time" id="crackTime"></div>
+
+    <!-- hidden legacy element kept for JS compat -->
+    <div style="display:none"><div id="strengthBar"></div></div>
+
+    <div class="warning-badges" id="warningBadges"></div>
+
+    <ul class="suggestions" id="suggestions"></ul>
+
+    <div class="divider"></div>
+
+    <div class="criteria-grid" id="criteriaGrid">
+      <div class="criterion" id="crit-length">
+        <span class="dot"></span>Min 8 characters
+      </div>
+      <div class="criterion" id="crit-upper">
+        <span class="dot"></span>Uppercase letter
+      </div>
+      <div class="criterion" id="crit-lower">
+        <span class="dot"></span>Lowercase letter
+      </div>
+      <div class="criterion" id="crit-number">
+        <span class="dot"></span>Number
+      </div>
+      <div class="criterion" id="crit-special">
+        <span class="dot"></span>Special character
+      </div>
+    </div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
